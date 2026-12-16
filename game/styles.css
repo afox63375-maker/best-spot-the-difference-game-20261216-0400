@@ -1,0 +1,242 @@
+/* styles.css — the atlas desk: deep indigo paper, brass rules, big counters. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 620px at 50% -120px, #3d3468 0%, rgba(61, 52, 104, 0) 70%),
+    linear-gradient(180deg, #221d3d 0%, #171331 100%);
+  color: #f3ead2;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  justify-content: center;
+}
+
+#atlas {
+  width: 1280px;
+  max-width: 100vw;
+  padding: 14px 20px 10px;
+}
+
+#masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 3px double #c9a45b;
+  padding-bottom: 8px;
+}
+
+#brand h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+  color: #ffd166;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+#tagline {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-style: italic;
+  color: #cfc4e8;
+}
+
+#plate-heading { text-align: center; }
+#plate-title { font-size: 25px; font-weight: bold; color: #fdf6e0; }
+#plate-blurb { font-size: 14px; font-style: italic; color: #bdb1dd; margin-top: 2px; }
+
+#scene-dots { display: flex; gap: 8px; padding-bottom: 4px; }
+.scene-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2px solid #c9a45b;
+  background: #2c2650;
+  color: #f3ead2;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.scene-dot.current { background: #ffd166; color: #33270e; }
+.scene-dot.cleared { background: #2a9d8f; color: #ffffff; border-color: #7fe0d2; }
+.scene-dot.locked { opacity: 0.38; cursor: not-allowed; }
+
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 4px 8px;
+}
+
+#found-count {
+  font-size: 40px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2a9d8f;
+  border: 3px solid #7fe0d2;
+  border-radius: 14px;
+  padding: 4px 20px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+#hiding-count {
+  font-size: 40px;
+  font-weight: bold;
+  color: #33270e;
+  background: #ffd166;
+  border: 3px solid #fff0bd;
+  border-radius: 14px;
+  padding: 4px 20px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+#timer-wrap { flex: 1; min-width: 170px; }
+#clock {
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  color: #fdf6e0;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+#timer-bar {
+  height: 14px;
+  border-radius: 8px;
+  background: #120e28;
+  border: 2px solid #c9a45b;
+  overflow: hidden;
+}
+#timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #2a9d8f, #7fe0d2);
+  transition: width 0.2s linear;
+}
+#timer-fill.timer-low { background: linear-gradient(90deg, #c94f4f, #e4572e); }
+
+#score-box { text-align: center; min-width: 110px; }
+#score-label { display: block; font-size: 13px; letter-spacing: 2px; color: #bdb1dd; }
+#score { display: block; font-size: 32px; font-weight: bold; line-height: 1.05; color: #ffd166; }
+#combo { display: block; font-size: 15px; font-style: italic; color: #7fe0d2; min-height: 19px; }
+
+#hearts { font-size: 30px; color: #f27d9d; letter-spacing: 3px; white-space: nowrap; }
+
+#hud-buttons { display: flex; flex-direction: column; gap: 5px; }
+#hud-buttons button, #overlay-buttons button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 5px 16px;
+  border-radius: 10px;
+  border: 2px solid #c9a45b;
+  background: #2c2650;
+  color: #f3ead2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#hud-buttons button:hover:not(:disabled), #overlay-buttons button:hover {
+  background: #3d3468;
+}
+#hud-buttons button:disabled { opacity: 0.4; cursor: not-allowed; }
+#hint-button { background: #14524a; border-color: #39d0c4; }
+
+#plates {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+}
+
+.plate-frame {
+  margin: 0;
+  background: #fdf6e0;
+  padding: 9px 9px 4px;
+  border-radius: 10px;
+  border: 3px solid #c9a45b;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.plate-frame canvas {
+  display: block;
+  width: 590px;
+  height: 492px;
+  border-radius: 5px;
+  cursor: crosshair;
+}
+.plate-frame figcaption {
+  text-align: center;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: bold;
+  color: #5e4632;
+  padding: 3px 0 2px;
+}
+.plate-frame.shaking { animation: plate-shake 0.42s ease; }
+@keyframes plate-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  45% { transform: translateX(8px); }
+  70% { transform: translateX(-5px); }
+  88% { transform: translateX(3px); }
+}
+
+#versus {
+  align-self: center;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: bold;
+  color: #ffd166;
+  background: #2c2650;
+  border: 2px solid #c9a45b;
+  border-radius: 50%;
+  width: 46px; height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  z-index: 2;
+  margin: 0 -18px;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 13, 40, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  border-radius: 10px;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: linear-gradient(180deg, #fdf6e0, #f3e2bc);
+  color: #3a2c1e;
+  border: 4px solid #c9a45b;
+  border-radius: 18px;
+  padding: 30px 46px;
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  max-width: 560px;
+}
+#overlay-title { margin: 0 0 8px; font-size: 38px; color: #7a4a1e; }
+#overlay-text { margin: 0 0 10px; font-size: 18px; line-height: 1.45; }
+#overlay-stars { font-size: 44px; color: #e8a81c; letter-spacing: 8px; min-height: 52px; }
+#overlay-buttons { display: flex; gap: 14px; justify-content: center; margin-top: 8px; }
+#overlay-buttons button { font-size: 18px; padding: 9px 24px; }
+#overlay-primary { background: #2a9d8f; border-color: #14524a; color: #ffffff; }
+
+#footline {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 8px;
+  font-size: 15px;
+}
+#message { color: #ffe9a8; font-style: italic; font-weight: bold; }
+#keys { color: #9d92c4; font-size: 13.5px; text-align: right; }

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miro's Double Atlas — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="atlas">
+  <header id="masthead">
+    <div id="brand">
+      <h1>Miro's Double Atlas</h1>
+      <p id="tagline">Every plate was drawn twice. The copy hides small changes — find them all.</p>
+    </div>
+    <div id="plate-heading">
+      <div id="plate-title">Plate I · Dawn Bakery Lane</div>
+      <div id="plate-blurb">The lane wakes to warm bread.</div>
+    </div>
+    <nav id="scene-dots" aria-label="Atlas plates"></nav>
+  </header>
+
+  <section id="hud" aria-label="Hunt status">
+    <div id="found-count">0 / 7 found</div>
+    <div id="hiding-count">7 still hiding</div>
+    <div id="timer-wrap">
+      <div id="clock">2:30</div>
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+    <div id="score-box">
+      <span id="score-label">Score</span>
+      <span id="score">0</span>
+      <span id="combo">Combo —</span>
+    </div>
+    <div id="hearts" aria-label="Hearts">♥♥♥</div>
+    <div id="hud-buttons">
+      <button id="hint-button" type="button">Hint (3)</button>
+      <button id="pause-button" type="button">Pause</button>
+      <button id="restart-button" type="button">Restart</button>
+      <button id="mute-button" type="button">Sound on</button>
+    </div>
+  </section>
+
+  <section id="plates">
+    <figure class="plate-frame" id="frame-left">
+      <canvas id="plate-left" width="600" height="500"></canvas>
+      <figcaption>Original plate</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="plate-frame" id="frame-right">
+      <canvas id="plate-right" width="600" height="500"></canvas>
+      <figcaption>The copyist's twin</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Paused</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars"></div>
+        <div id="overlay-buttons">
+          <button id="overlay-primary" type="button">Resume</button>
+          <button id="overlay-secondary" type="button">Replay plate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footline">
+    <span id="message">Click a difference in either picture — it gets ringed in both.</span>
+    <span id="keys">Arrows/WASD move reticle · Enter marks · Tab swaps picture · H hint · P pause · R restart · M mute</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
